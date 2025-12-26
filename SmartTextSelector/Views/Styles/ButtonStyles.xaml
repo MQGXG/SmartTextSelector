@@ -1,0 +1,112 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--  动画定义  -->
+    <Storyboard x:Key="HoverOn">
+        <DoubleAnimation
+            Storyboard.TargetProperty="Opacity"
+            To="1"
+            Duration="0:0:0.15" />
+    </Storyboard>
+    <Storyboard x:Key="HoverOff">
+        <DoubleAnimation
+            Storyboard.TargetProperty="Opacity"
+            To="0"
+            Duration="0:0:0.15" />
+    </Storyboard>
+
+    <!--  修正：ModernToolbarButtonStyle  -->
+    <Style x:Key="ModernToolbarButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="70" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Background" Value="Transparent" /> 
+        <!--  保留此行  -->
+        <Setter Property="BorderBrush" Value="#007ACC" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="#007ACC" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <Grid>
+                        <!--  ✅ 关键修复：仅在此处设置 Background，不再额外赋值  -->
+                        <Border
+                            x:Name="BackgroundBorder"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            ClipToBounds="True"
+                            CornerRadius="5">
+                            <!--  将渐变作为 Background 的值，不额外用 Setter  -->
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0" Color="White" />
+                                    <GradientStop Offset="1" Color="#F8F8F8" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+
+                        <ContentPresenter
+                            x:Name="ContentPresenter"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            RecognizesAccessKey="True" />
+
+                        <!--  Hover 层  -->
+                        <Border
+                            x:Name="HoverBorder"
+                            Background="#12007ACC"
+                            CornerRadius="5"
+                            Opacity="0" />
+
+                        <!--  Pressed 层  -->
+                        <Border
+                            x:Name="PressedBorder"
+                            Background="#20007ACC"
+                            CornerRadius="5"
+                            Opacity="0" />
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard Storyboard="{StaticResource HoverOn}" Storyboard.TargetName="HoverBorder" />
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard Storyboard="{StaticResource HoverOff}" Storyboard.TargetName="HoverBorder" />
+                            </Trigger.ExitActions>
+                            <Setter TargetName="BackgroundBorder" Property="BorderBrush" Value="#005A9E" />
+                            <Setter Property="Foreground" Value="#005A9E" />
+                        </Trigger>
+
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard Storyboard="{StaticResource HoverOn}" Storyboard.TargetName="PressedBorder" />
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard Storyboard="{StaticResource HoverOff}" Storyboard.TargetName="PressedBorder" />
+                            </Trigger.ExitActions>
+                            <Setter TargetName="BackgroundBorder" Property="BorderBrush" Value="#004B84" />
+                            <Setter Property="Foreground" Value="#004B84" />
+                        </Trigger>
+
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="#999999" />
+                            <Setter TargetName="BackgroundBorder" Property="BorderBrush" Value="#D0D0D0" />
+                            <Setter TargetName="BackgroundBorder" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Offset="0" Color="#FAFAFA" />
+                                        <GradientStop Offset="1" Color="#F0F0F0" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

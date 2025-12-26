@@ -1,0 +1,300 @@
+<Window
+    x:Class="SmartTextSelector.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:SmartTextSelector"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="汪仔"
+    Width="400"
+    Height="600"
+    AllowsTransparency="True"
+    Background="Transparent"
+    ResizeMode="CanResizeWithGrip"
+    WindowStyle="None"
+    mc:Ignorable="d">
+
+    <!--  窗口资源  -->
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Views/Styles/ButtonStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--  菜单按钮样式  -->
+            <Style x:Key="MenuButtonStyle" TargetType="Button">
+                <Setter Property="Width" Value="24" />
+                <Setter Property="Height" Value="24" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0,0,5,0" />
+            </Style>
+
+            <!--  右侧功能按钮样式  -->
+            <Style x:Key="SidebarButtonStyle" TargetType="Button">
+                <Setter Property="Width" Value="32" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0,10,0,0" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+            </Style>
+
+            <!--  右上角弹出菜单  -->
+            <ContextMenu x:Key="WindowPositionMenu">
+                <MenuItem Click="MoveToLeft_Click" Header="居左" />
+                <MenuItem Click="MoveToRight_Click" Header="居右" />
+                <MenuItem Click="ToggleTopmost_Click" Header="置顶" />
+            </ContextMenu>
+
+            <!--  输入框圆角样式  -->
+            <Style x:Key="RoundedTextBox" TargetType="TextBox">
+                <Setter Property="Background" Value="White" />
+                <Setter Property="BorderBrush" Value="#CCCCCC" />
+                <Setter Property="BorderThickness" Value="1" />
+                <!--<Setter Property="CornerRadius" Value="8" />-->
+                <Setter Property="Padding" Value="10,8" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+            </Style>
+
+            <!--  按钮圆角样式  -->
+            <Style x:Key="RoundedButton" TargetType="Button">
+                <Setter Property="Background" Value="White" />
+                <Setter Property="BorderBrush" Value="#E0E0E0" />
+                <Setter Property="BorderThickness" Value="1" />
+                <!--<Setter Property="CornerRadius" Value="8" />-->
+                <Setter Property="Padding" Value="10,5" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="Cursor" Value="Hand" />
+            </Style>
+
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <!--  主布局容器  -->
+    <Grid Margin="0" Background="#F8F9FA">
+        <!--  主内容区域  -->
+        <Border
+            Margin="10"
+            Padding="15"
+            Background="White"
+            CornerRadius="12">
+            <Grid>
+                <!--  标题栏  -->
+                <StackPanel
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal">
+                    <Image
+                        Width="20"
+                        Height="20"
+                        Margin="0,0,5,0"
+                        Source="/Img/AIMU.jpg" />
+                    <TextBlock
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Foreground="#333333"
+                        Text="小忧" />
+                </StackPanel>
+
+                <!--  右上角菜单按钮  -->
+                <Button
+                    Margin="0,0,10,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    ContextMenu="{StaticResource WindowPositionMenu}"
+                    Style="{StaticResource MenuButtonStyle}">
+                    <Image
+                        Width="16"
+                        Height="16"
+                        Source="/Img/menu.png" />
+                </Button>
+
+                <!--  右侧功能栏  -->
+                <StackPanel
+                    x:Name="SidebarPanel"
+                    Width="40"
+                    Margin="0,0,0,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Stretch"
+                    Background="#F5F5F5">
+                    <Button Style="{StaticResource SidebarButtonStyle}" ToolTip="搜索">
+                        <Image
+                            Width="20"
+                            Height="20"
+                            Source="/Img/search.png" />
+                    </Button>
+                    <Button Style="{StaticResource SidebarButtonStyle}" ToolTip="编辑">
+                        <Image
+                            Width="20"
+                            Height="20"
+                            Source="/Img/edit.png" />
+                    </Button>
+                    <Button Style="{StaticResource SidebarButtonStyle}" ToolTip="收藏">
+                        <Image
+                            Width="20"
+                            Height="20"
+                            Source="/Img/favorite.png" />
+                    </Button>
+                    <Button Style="{StaticResource SidebarButtonStyle}" ToolTip="应用">
+                        <Image
+                            Width="20"
+                            Height="20"
+                            Source="/Img/apps.png" />
+                    </Button>
+                    <Button Style="{StaticResource SidebarButtonStyle}" ToolTip="设置">
+                        <Image
+                            Width="20"
+                            Height="20"
+                            Source="/Img/settings.png" />
+                    </Button>
+                    <Button Style="{StaticResource SidebarButtonStyle}" ToolTip="用户">
+                        <!--<Image
+                            Width="20"
+                            Height="20"
+                            Source="/Img/user.png" />-->
+                    </Button>
+                </StackPanel>
+
+                <!--  中央内容区  -->
+                <StackPanel
+                    Margin="0,20,60,20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                    <!--  AI头像  -->
+                    <Border
+                        Width="70"
+                        Height="70"
+                        Background="White"
+                        BorderBrush="#E0E0E0"
+                        BorderThickness="1"
+                        CornerRadius="35">
+                        <Image
+                            Width="40"
+                            Height="40"
+                            Source="/Img/AIMU.jpg"
+                            Stretch="Uniform" />
+                    </Border>
+
+                    <!--  欢迎语  -->
+                    <TextBlock
+                        Margin="0,15,0,20"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="#333333"
+                        Text="Hi，我是小忧" />
+
+                    <!--  输入框区域  -->
+                    <Border
+                        Padding="10"
+                        Background="White"
+                        BorderBrush="#CCCCCC"
+                        BorderThickness="1"
+                        CornerRadius="10">
+                        <Grid>
+                            <TextBox
+                                x:Name="InputBox"
+                                Width="300"
+                                Height="40"
+                                Margin="0,0,40,0"
+                                HorizontalContentAlignment="Left"
+                                VerticalContentAlignment="Center"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Style="{StaticResource RoundedTextBox}"
+                                Text="有问题，尽管问" />
+                            <ComboBox
+                                x:Name="ModelSelector"
+                                Width="80"
+                                Height="30"
+                                Margin="0,0,0,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Background="White"
+                                BorderBrush="#CCCCCC"
+                                BorderThickness="1"
+                                FontSize="12"
+                                SelectedIndex="0">
+                                <ComboBoxItem Content="问元宝" />
+                                <ComboBoxItem Content="小橙AI" />
+                            </ComboBox>
+                            <Button
+                                x:Name="SendButton"
+                                Width="30"
+                                Height="30"
+                                Margin="0,0,5,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand">
+                                <!--<Image
+                                    Width="16"
+                                    Height="16"
+                                    Source="/Img/send.png" />-->
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!--  快捷功能区  -->
+                    <StackPanel
+                        Margin="0,20,0,0"
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal">
+                        <Button
+                            Width="80"
+                            Height="60"
+                            Margin="0,0,15,0"
+                            Style="{StaticResource RoundedButton}">
+                            <StackPanel>
+                                <!--<Image
+                                    Width="24"
+                                    Height="24"
+                                    Margin="0,0,0,5"
+                                    Source="/Img/write.png" />-->
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="#666666"
+                                    Text="AI 帮写" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            Width="80"
+                            Height="60"
+                            Style="{StaticResource RoundedButton}">
+                            <StackPanel>
+                                <!--<Image
+                                    Width="24"
+                                    Height="24"
+                                    Margin="0,0,0,5"
+                                    Source="/Img/news.png" />-->
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="#666666"
+                                    Text="腾讯新闻" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!--  窗口拖拽区域（标题栏）  -->
+        <Rectangle
+            Height="30"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Top"
+            Fill="Transparent"
+            MouseDown="TitleBar_MouseDown" />
+    </Grid>
+</Window>
